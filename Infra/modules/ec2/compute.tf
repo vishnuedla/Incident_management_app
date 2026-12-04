@@ -4,5 +4,6 @@ resource "aws_instance" "jump_server" {
     instance_type = "t3.micro"
     subnet_id = var.subnet_id
     key_name = var.key_name
+    associate_public_ip_address = true
  }
 

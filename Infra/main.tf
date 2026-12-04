@@ -12,10 +12,13 @@ module "aws_internet_gateway" {
   vpc_id = module.aws_vpc.vpc_id
 }
 
+
+
 module "aws_route_table" {
   source = "./modules/network/route_table/private"
   vpc_id = module.aws_vpc.vpc_id
   gateway_id = module.aws_internet_gateway.internet_gateway
+  nat_gateway_id = module.aws_nat_gateway.nat
 
 }
 
@@ -40,3 +43,21 @@ module "aws_ec2" {
   key_name = module.aws_key_pair.key_pair
 }
 
+module "aws_eip" {
+  source = "./modules/network/elastic_ip"
+  location = "ap-south-1"
+}
+
+module "aws_nat_gateway" {
+  source = "./modules/network/nat"
+  subnet_id = module.aws_subnet.public_subnet_id
+  allocation_id = module.aws_eip.elastic_ip
+}
+
+
+
+module "aws_eks" {
+  source = "./modules/cluster"
+  subnet_id = module.aws_subnet.private_subnet_id
+  subnet2_id = module.aws_subnet.private2_subnet_id
+}
