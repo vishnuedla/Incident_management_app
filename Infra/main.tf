@@ -41,6 +41,7 @@ module "aws_ec2" {
   source = "./modules/ec2"
   subnet_id = module.aws_subnet.public_subnet_id
   key_name = module.aws_key_pair.key_pair
+  security_group_id = module.aws_security_group.jump_server_sg
 }
 
 module "aws_eip" {
@@ -55,9 +56,16 @@ module "aws_nat_gateway" {
 }
 
 
+module "aws_security_group" {
+  source = "./modules/security_group"
+  vpc_id = module.aws_vpc.vpc_id
+}
+
 
 module "aws_eks" {
   source = "./modules/cluster"
   subnet_id = module.aws_subnet.private_subnet_id
   subnet2_id = module.aws_subnet.private2_subnet_id
+  public_subnet_id = module.aws_subnet.public_subnet_id
+  security_group_id = module.aws_security_group.eks_cluster_sg
 }
