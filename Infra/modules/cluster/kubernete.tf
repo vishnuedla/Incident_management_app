@@ -34,8 +34,7 @@ resource "aws_eks_cluster" "eks" {
 
     subnet_ids = [
      var.subnet_id,
-     var.subnet2_id,
-     var.public_subnet_id
+     var.subnet2_id
     ]
     security_group_ids = [var.security_group_id]
   }
@@ -117,4 +116,22 @@ resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSLoadBalancingPolicy"
 resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSNetworkingPolicy" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSNetworkingPolicy"
   role       = aws_iam_role.cluster.name
+}
+
+// Defining the access entries
+
+resource "aws_eks_access_entry" "access_entry" {
+  cluster_name      = aws_eks_cluster.eks.name
+  principal_arn     = "arn:aws:iam::555796701620:user/Terrform"
+  type              = "STANDARD"
+}
+
+resource "aws_eks_access_policy_association" "policy_association" {
+  cluster_name  = aws_eks_cluster.eks.name
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+  principal_arn = "arn:aws:iam::555796701620:user/Terrform"
+
+  access_scope {
+    type       = "cluster"
+  }
 }
