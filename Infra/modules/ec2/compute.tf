@@ -6,5 +6,4 @@ resource "aws_instance" "jump_server" {
     key_name = var.key_name
     associate_public_ip_address = true
      security_groups = [var.security_group_id]
- }
-
+}

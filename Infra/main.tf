@@ -80,8 +80,3 @@ module "aws_efs_filesystem" {
   subnet1 = module.aws_subnet.private_subnet_id
   subnet2 = module.aws_subnet.private2_subnet_id
 }
-module "aws_efs_mount_targets" {
-  source  = "./modules/storage"
-  subnet1 = module.aws_subnet.private_subnet_id
-  subnet2 = module.aws_subnet.private2_subnet_id
-}

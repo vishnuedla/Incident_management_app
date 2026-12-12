@@ -30,7 +30,6 @@ resource "aws_eks_cluster" "eks" {
 
   vpc_config {
     endpoint_private_access = true
-    endpoint_public_access  = true
 
     subnet_ids = [
      var.subnet_id,
@@ -120,18 +119,3 @@ resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSNetworkingPolicy" {
 
 // Defining the access entries
 
-resource "aws_eks_access_entry" "access_entry" {
-  cluster_name      = aws_eks_cluster.eks.name
-  principal_arn     = "arn:aws:iam::555796701620:user/Terrform"
-  type              = "STANDARD"
-}
-
-resource "aws_eks_access_policy_association" "policy_association" {
-  cluster_name  = aws_eks_cluster.eks.name
-  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
-  principal_arn = "arn:aws:iam::555796701620:user/Terrform"
-
-  access_scope {
-    type       = "cluster"
-  }
-}
