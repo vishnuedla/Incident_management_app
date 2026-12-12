@@ -9,3 +9,4 @@ resource "aws_instance" "jump_server" {
      lifecycle {
         ignore_changes = [security_groups]
 }
+}
