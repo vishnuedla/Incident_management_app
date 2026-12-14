@@ -12,4 +12,4 @@ jobs:
     - run: | 
                 cd /home/vishnu/actions-runner/job/Incident_management_app/Incident_management_app/api_service
                 docker build -t  ${{ secrets.Reponame }}:$GITHUB_RUN_NUMBER .
-                docker push  ${{ secrets.Reponame }}: $GITHUB_RUN_NUMBER
+                docker push  ${{ secrets.Reponame }}:$GITHUB_RUN_NUMBER
