@@ -13,5 +13,5 @@ jobs:
   push:
     runs-on: myrunner
     steps:
-      - run: docker push  ${{ secrets.Reponame }}: $GITHUB_RUN_NUMBER
+      - run: docker push  ${{ secrets.Reponame }}: ${{ github.run_number }}
       
