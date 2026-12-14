@@ -1,7 +1,7 @@
 on:
   push:
-    path:
-    - api_service/*
+    paths:
+    - 'api_service/*'
 jobs:
   build:
     runs-on: myrunner
@@ -9,8 +9,8 @@ jobs:
     - uses: actions/checkout@v4
     - run: | 
                cd Incident_management_app/api_service &&
-                docker build -t  ${{ secrets.Reponame }}: $GITHUB_RUN_NUMBER |
+                docker build -t ${{ secrets.Reponame }}:$GITHUB_RUN_NUMBER . |
   push:
     runs-on: myrunner
     steps:
-      - run: docker push  ${{ secrets.Reponame }}: $GITHUB_RUN_NUMBER
+      - run: docker push ${{ secrets.Reponame }}:$GITHUB_RUN_NUMBER
