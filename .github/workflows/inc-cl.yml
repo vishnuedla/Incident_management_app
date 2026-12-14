@@ -6,6 +6,12 @@ jobs:
   build:
     runs-on: myrunner
     steps:
-      - uses: actions/checkout@v4
-      - run: cd Incident_management_app/Incident_management_app/api_service
-      - run: docker build -t  
+      - run: | 
+               cd Incident_management_app/Incident_management_app/api_service &&
+                docker build -t  ${{ secrets.Reponame }}: $GITHUB_RUN_NUMBER
+                |
+  push:
+    runs-on: myrunner
+    steps:
+      - run: docker push  ${{ secrets.Reponame }}: $GITHUB_RUN_NUMBER
+      
