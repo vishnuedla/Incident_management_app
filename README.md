@@ -1,2 +1,2 @@
 # Incident_management_app
-![CI](https://github.com/vishnuedla/Incident_management_app/actions/workflows/inc-ci.yml.yml/badge.svg) 
+[![.github/workflows/inc-cl.yml](https://github.com/vishnuedla/Incident_management_app/actions/workflows/inc-cl.yml/badge.svg)](https://github.com/vishnuedla/Incident_management_app/actions/workflows/inc-cl.yml)
