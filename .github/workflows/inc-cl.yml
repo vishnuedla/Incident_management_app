@@ -1,17 +1,28 @@
+name: Build and Push
+
 on:
   push:
     paths:
-    - 'api_service/**'
+      - 'api_service/**'
+
 jobs:
   build:
     runs-on: myrunner
+
     steps:
-      - run: | 
-               cd Incident_management_app/Incident_management_app/api_service &&
-                docker build -t  ${{ secrets.Reponame }}: ${{ github.run_number }} .
-                |
+      - uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: |
+          cd Incident_management_app/Incident_management_app/api_service
+          docker build -t ${{ secrets.Reponame }}:${{ github.run_number }} .
+
   push:
+    needs: build
     runs-on: myrunner
+
     steps:
-      - run: docker push  ${{ secrets.Reponame }}: ${{ github.run_number }}
+      - name: Push Docker Image
+        run: |
+          docker push ${{ secrets.Reponame }}:${{ github.run_number }}
       
