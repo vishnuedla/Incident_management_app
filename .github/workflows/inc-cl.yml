@@ -3,17 +3,13 @@ name: Build and Push Image
 on:
   push:
     paths:
-      - 'api_service/**'
-
+    - 'api_service/*'
 jobs:
-  docker:
+  build:
     runs-on: myrunner
-
     steps:
-     - name: Debug workspace
-       run: |
-              pwd
-              echo "GITHUB_WORKSPACE=$GITHUB_WORKSPACE"
-              ls -la
-              find . -type d | sort
-    
+    - uses: actions/checkout@v4
+    - run: | 
+                cd /home/vishnu/actions-runner/job/Incident_management_app/Incident_management_app/api_service
+                docker build -t  ${{ secrets.Reponame }}: $GITHUB_RUN_NUMBER .
+                docker push  ${{ secrets.Reponame }}: $GITHUB_RUN_NUMBER
