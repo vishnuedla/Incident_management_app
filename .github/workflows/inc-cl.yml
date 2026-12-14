@@ -10,12 +10,10 @@ jobs:
     runs-on: myrunner
 
     steps:
-
-      - name: Docker Build
-        run: |
-          cd Incident_management_app/api_service
-          docker build -t ${{ secrets.Reponame }}:$GITHUB_RUN_NUMBER .
-
-      - name: Docker Push
-        run: |
-          docker push ${{ secrets.Reponame }}:$GITHUB_RUN_NUMBER
+     - name: Debug workspace
+       run: |
+              pwd
+              echo "GITHUB_WORKSPACE=$GITHUB_WORKSPACE"
+              ls -la
+              find . -type d | sort
+    
