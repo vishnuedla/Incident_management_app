@@ -14,7 +14,6 @@ RUN groupadd -r appuser && useradd -r -g appuser app  && chown -R  app:appuser /
 ENV OTEL_EXPORTER_OTLP_ENDPOINT=http://collector-service.default.svc.cluster.local:4317
 
 EXPOSE 8000
-
 USER app
 
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0","--port", "8000"]
