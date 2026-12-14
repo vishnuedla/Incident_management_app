@@ -7,5 +7,5 @@ jobs:
     runs-on: myrunner
     steps:
       - uses: actions/checkout@v4
-      - run: 
-
+      - run: cd Incident_management_app/Incident_management_app/api_service
+      - run: docker build -t vishnu4538/ 
