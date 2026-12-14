@@ -8,4 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cd Incident_management_app/Incident_management_app/api_service
-      - run: docker build -t vishnu4538/ 
+      - run: docker build -t  
