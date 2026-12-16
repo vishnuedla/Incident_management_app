@@ -20,9 +20,9 @@ jobs:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::123456789012:role/github-actions-role
-          aws-region: us-east-1
-
+          role-to-assume: arn:aws:iam::555796701620:role/github_actions
+          aws-region: ap-south-1
+          
       - name: Terraform Init
         run: terraform init
 
