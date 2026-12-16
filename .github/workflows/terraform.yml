@@ -1,7 +1,11 @@
 name: Terraform Infra
 
 on:
-  push:
+  pull_request: :
     paths:
     - 'Infra/**'
+
+jobs:
+  name: terraform infra provision
+  runon
    
