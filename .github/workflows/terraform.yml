@@ -1,7 +1,7 @@
 name: Terraform Infra
 
 on:
-  pull_request: :
+  pull_request:
     paths:
     - 'Infra/**'
 
@@ -12,7 +12,11 @@ jobs:
    - name: Checkout code
      uses: actions/checkout@v4
    - name : setting AWS envirnoment
-     uses: 
+     uses: aws-actions/configure-aws-credentials
+     with:
+          role-to-assume: github_actions
+          aws-region: ${{ env.AWS_REGION }}
+          
 
     
    
