@@ -1,0 +1,15 @@
+name: Worker_service_build_and_push
+
+on:
+  push:
+    paths:
+    - 'alerting_service/*'
+jobs:
+  build:
+    runs-on: myrunner
+    steps:
+    - uses: actions/checkout@v4
+    - run: | 
+                cd /home/vishnu/actions-runner/job/Incident_management_app/Incident_management_app/alerting_service
+                docker build -t  ${{ secrets.REPONAME_ALERT_WORKER }}:$GITHUB_RUN_NUMBER .
+                docker push  ${{ secrets.REPONAME_ALERT_WORKER }}:$GITHUB_RUN_NUMBER
