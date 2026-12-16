@@ -7,5 +7,12 @@ on:
 
 jobs:
   name: terraform infra provision
-  runon
+  runs-on: ubuntu:latest
+  steps:
+   - name: Checkout code
+     uses: actions/checkout@v4
+   - name : setting AWS envirnoment
+     uses: 
+
+    
    
