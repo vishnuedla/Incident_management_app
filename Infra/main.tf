@@ -73,6 +73,7 @@ module "aws_access_k8" {
   source       = "./modules/acces_k8"
   cluster_name = module.aws_eks.eks-cluster_name
 }
+
 module "aws_efs_filesystem" {
   source  = "./modules/storage"
   subnet1 = module.aws_subnet.private_subnet_id
