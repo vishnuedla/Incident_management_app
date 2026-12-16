@@ -17,22 +17,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:      
-      - name: Configure AWS Credentials
-        uses:  aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
-        with:
-          role-to-assume: ${{secrets.AWS_ROLE_OIDC}}
-          aws-region: ap-south-1
-      
       - name: Terraform setup
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.11.0
       - run: Terraform version
-      - name: Debug
-        uses: actions/checkout@v4
-      - name: Debug
-        run: |
-               cd Incident_management_app/Infra
+    
 
         
          
