@@ -27,9 +27,10 @@ jobs:
         with:
           role-to-assume: ${{secrets.AWS_ROLE_OIDC}}
           aws-region: ap-south-1
-          
-      - name: Terraform Init
-        run: terraform init
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.11.0
 
-      - name: Terraform Plan
-        run: terraform plan
+      - run: terraform version
+      - run: terraform init
+      - run: terraform plan
