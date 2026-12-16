@@ -21,8 +21,12 @@ jobs:
                echo "Repository=${{ github.repository }}"
                 echo "Ref=${{ github.ref }}"
 
+        
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
+        env:
+          ACTIONS_STEP_DEBUG: true
         with:
           role-to-assume: arn:aws:iam::555796701620:role/github_actions
           aws-region: ap-south-1
