@@ -7,7 +7,6 @@ COPY requirement.txt .
 RUN pip install --no-cache-dir -r requirement.txt
 
 COPY . .
-
 RUN groupadd -r appuser && useradd -r -g appuser app  && chown -R  app:appuser /app/* && chown -R app:appuser /app && chmod 700 /app
 
 EXPOSE 8001
