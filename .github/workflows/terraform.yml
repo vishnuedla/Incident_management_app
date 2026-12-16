@@ -1,7 +1,7 @@
 name: Terraform Infra
 
 on:
-  pull_request:
+  push:
     paths:
       - 'Infra/**'
 
