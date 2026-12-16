@@ -3,20 +3,28 @@ name: Terraform Infra
 on:
   pull_request:
     paths:
-    - 'Infra/**'
+      - 'Infra/**'
+
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
-  name: terraform infra provision
-  runs-on: ubuntu:latest
-  steps:
-   - name: Checkout code
-     uses: actions/checkout@v4
-   - name : setting AWS envirnoment
-     uses: aws-actions/configure-aws-credentials
-     with:
-          role-to-assume: github_actions
-          aws-region: ${{ env.AWS_REGION }}
-          
+  terraform-infra-provision:
+    name: Terraform Infra Provision
+    runs-on: ubuntu-latest
 
-    
-   
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/github-actions-role
+          aws-region: us-east-1
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Plan
+        run: terraform plan
