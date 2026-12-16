@@ -11,5 +11,5 @@ jobs:
     - uses: actions/checkout@v4
     - run: | 
                 cd /home/vishnu/actions-runner/job/Incident_management_app/Incident_management_app/alerting_service
-                docker build -t  ${{ secrets.Reponame }}:$GITHUB_RUN_NUMBER .
-                docker push  ${{ secrets.Reponame }}:$GITHUB_RUN_NUMBER
+                docker build -t  ${{ secrets.REPONAME_ALERT_WORKER }}:$GITHUB_RUN_NUMBER .
+                docker push  ${{ secrets.REPONAME_ALERT_WORKER }}:$GITHUB_RUN_NUMBER
