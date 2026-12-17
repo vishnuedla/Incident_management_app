@@ -25,7 +25,10 @@ jobs:
       - name: Terraform verification
         run: terraform --version
       - name: Terraform initization
-        run: terraform init
+        run: | 
+                cd /home/vishnu/actions-runner/job/Incident_management_app/Incident_management_app/Infra
+                terraform init
+          
         
 
         
