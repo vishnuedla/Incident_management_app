@@ -24,7 +24,8 @@ jobs:
           aws-region: ap-south-1
       - name: Terraform verification
         run: terraform --version
-      
+      - name: Terraform initization
+        run: terraform init
         
 
         
