@@ -29,6 +29,7 @@ jobs:
                 cd /home/vishnu/actions-runner/job/Incident_management_app/Incident_management_app/Infra
                 terraform init
                 terraform plan
+                sleep 30s
                 terraform apply -auto-approve
           
         
