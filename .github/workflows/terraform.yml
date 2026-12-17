@@ -28,10 +28,8 @@ jobs:
         run: | 
                 cd /home/vishnu/actions-runner/job/Incident_management_app/Incident_management_app/Infra
                 terraform init
-      - name: Terraform infra plan
-        run: terraform plan
-      - name : terraform apply
-        run: terraform apply -auto-approve
+                terraform plan
+                terraform apply -auto-approve
           
         
 
